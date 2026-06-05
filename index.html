@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Plataforma de IA para generar kits empresariales, marketing, documentos y automatizaciones para negocios."
+    />
+    <title>Impulso AI | Kit empresarial inteligente</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="./assets/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Navegacion principal">
+        <a class="brand" href="#top" aria-label="Impulso AI">
+          <span class="brand-mark">IA</span>
+          <span>
+            <strong>Impulso AI</strong>
+            <small>Kit empresarial</small>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="#captura" class="nav-link is-active">
+            <i data-lucide="clipboard-list"></i>
+            <span>Captura</span>
+          </a>
+          <a href="#resultado" class="nav-link">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Resultados</span>
+          </a>
+          <a href="#precios" class="nav-link">
+            <i data-lucide="badge-dollar-sign"></i>
+            <span>Precios</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <span id="backendStatus">Modo demo listo</span>
+        </div>
+      </aside>
+
+      <main class="workspace" id="top">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Panel para negocios locales</p>
+            <h1>Genera un kit empresarial con IA</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" id="loadExample" title="Cargar ejemplo">
+              <i data-lucide="wand-sparkles"></i>
+              <span class="sr-only">Cargar ejemplo</span>
+            </button>
+            <button class="icon-button" type="button" id="clearAll" title="Limpiar">
+              <i data-lucide="trash-2"></i>
+              <span class="sr-only">Limpiar</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="grid-layout" id="captura">
+          <form class="intake-panel" id="businessForm">
+            <div class="section-heading">
+              <span>01</span>
+              <div>
+                <h2>Datos del negocio</h2>
+                <p>La informacion se transforma en marca, contenido, procesos y automatizaciones.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Nombre del negocio
+                <input name="businessName" required placeholder="Ej. La Cocina de Ana" />
+              </label>
+              <label>
+                Giro
+                <select name="industry" required>
+                  <option value="">Selecciona</option>
+                  <option>Restaurante / comida</option>
+                  <option>Belleza / barberia</option>
+                  <option>Servicios profesionales</option>
+                  <option>Construccion / reparaciones</option>
+                  <option>Tienda / retail</option>
+                  <option>Salud / bienestar</option>
+                  <option>Educacion / cursos</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+              <label>
+                Ciudad o zona
+                <input name="location" placeholder="Ej. Houston, TX" />
+              </label>
+              <label>
+                Cliente ideal
+                <input name="audience" placeholder="Ej. familias ocupadas, negocios pequenos" />
+              </label>
+              <label class="wide">
+                Productos o servicios principales
+                <textarea
+                  name="offer"
+                  rows="4"
+                  required
+                  placeholder="Lista tus servicios, paquetes, precios aproximados o productos mas vendidos"
+                ></textarea>
+              </label>
+              <label class="wide">
+                Problemas que quieres resolver
+                <textarea
+                  name="painPoints"
+                  rows="4"
+                  placeholder="Ej. no llegan clientes, se pierden mensajes, no hay seguimiento, inventario desordenado"
+                ></textarea>
+              </label>
+              <label>
+                Tono de marca
+                <select name="tone">
+                  <option>Profesional y claro</option>
+                  <option>Cercano y familiar</option>
+                  <option>Premium y elegante</option>
+                  <option>Juvenil y directo</option>
+                  <option>Tecnico y confiable</option>
+                </select>
+              </label>
+              <label>
+                Meta principal
+                <select name="goal">
+                  <option>Conseguir mas clientes</option>
+                  <option>Ordenar operaciones</option>
+                  <option>Automatizar seguimiento</option>
+                  <option>Mejorar redes sociales</option>
+                  <option>Crear presencia digital</option>
+                </select>
+              </label>
+              <fieldset class="wide channel-group">
+                <legend>Canales activos</legend>
+                <label><input type="checkbox" name="channels" value="WhatsApp" checked /> WhatsApp</label>
+                <label><input type="checkbox" name="channels" value="Facebook" /> Facebook</label>
+                <label><input type="checkbox" name="channels" value="Instagram" checked /> Instagram</label>
+                <label><input type="checkbox" name="channels" value="Google Business" /> Google Business</label>
+                <label><input type="checkbox" name="channels" value="Email" /> Email</label>
+              </fieldset>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">
+                <i data-lucide="sparkles"></i>
+                Generar kit
+              </button>
+              <button class="secondary-button" type="button" id="exportKit">
+                <i data-lucide="download"></i>
+                Exportar
+              </button>
+            </div>
+          </form>
+
+          <section class="output-panel" id="resultado" aria-live="polite">
+            <div class="section-heading">
+              <span>02</span>
+              <div>
+                <h2>Resultados</h2>
+                <p id="resultSummary">Completa el formulario para generar el primer kit.</p>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Modulos del kit">
+              <button class="tab is-active" type="button" data-tab="brand">
+                <i data-lucide="palette"></i>
+                Marca
+              </button>
+              <button class="tab" type="button" data-tab="marketing">
+                <i data-lucide="megaphone"></i>
+                Marketing
+              </button>
+              <button class="tab" type="button" data-tab="operations">
+                <i data-lucide="workflow"></i>
+                Operacion
+              </button>
+              <button class="tab" type="button" data-tab="automations">
+                <i data-lucide="bot"></i>
+                Autos
+              </button>
+              <button class="tab" type="button" data-tab="documents">
+                <i data-lucide="file-text"></i>
+                Docs
+              </button>
+            </div>
+
+            <div class="result-state" id="emptyState">
+              <i data-lucide="scan-search"></i>
+              <h3>Tu kit aparecera aqui</h3>
+              <p>Empieza con datos reales de un negocio pequeno para ver una propuesta completa.</p>
+            </div>
+
+            <div class="results is-hidden" id="results">
+              <article class="tab-panel is-active" data-panel="brand"></article>
+              <article class="tab-panel" data-panel="marketing"></article>
+              <article class="tab-panel" data-panel="operations"></article>
+              <article class="tab-panel" data-panel="automations"></article>
+              <article class="tab-panel" data-panel="documents"></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="pricing-band" id="precios">
+          <div class="section-heading">
+            <span>03</span>
+            <div>
+              <h2>Precio sugerido</h2>
+              <p>Empieza con una oferta simple y sube el precio cuando agregues integraciones reales.</p>
+            </div>
+          </div>
+
+          <div class="price-grid">
+            <article class="price-card">
+              <div>
+                <h3>Starter</h3>
+                <p>Kit empresarial, textos, redes y documentos basicos.</p>
+              </div>
+              <strong>$19 - $29/mes</strong>
+            </article>
+            <article class="price-card is-featured">
+              <div>
+                <h3>Pro</h3>
+                <p>Kits ilimitados razonables, calendario, CRM simple y exportaciones.</p>
+              </div>
+              <strong>$49 - $79/mes</strong>
+            </article>
+            <article class="price-card">
+              <div>
+                <h3>Automatizacion</h3>
+                <p>WhatsApp, email, formularios, hojas de calculo y seguimiento.</p>
+              </div>
+              <strong>$149 - $299/mes</strong>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
